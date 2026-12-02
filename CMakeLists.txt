@@ -119,7 +119,6 @@ set(srvs
   srv/GetPylonOverview.srv
   srv/ClearPylonOverview.srv
   srv/CaptureCurrentPylon.srv
-  srv/GetRosbagRecordingStatus.srv
   srv/StoreCurrentState.srv
   srv/LoadStoredState.srv
   srv/GetMissionCatalog.srv
