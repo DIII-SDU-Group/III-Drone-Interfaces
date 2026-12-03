@@ -36,6 +36,15 @@ iii_drone_interfaces/InspectionStartEligibility inspection_start_eligibility
 string owned_mode
 string control_owner
 
+# Capabilities beyond flight control the selected mission needs (payload,
+# perception, overview) and those of them that are not active now. While one
+# is missing the executor refuses to select or start the mission (Runtime,
+# III Mission on the RC switch, a QGC mode selection); capability_reason says
+# which provider nodes are down. Empty lists for a flight-basics mission.
+string[] required_capabilities
+string[] missing_capabilities
+string capability_reason
+
 # Last Mission Exit: PX4 took command authority away from the mission
 # executor (operator mode change, stick override or failsafe). Empty when no
 # run of this mission process has exited that way.
