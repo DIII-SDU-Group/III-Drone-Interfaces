@@ -9,5 +9,11 @@ uint8 GRIPPER_COMMAND_RESPONSE_SUCCESS = 0
 uint8 GRIPPER_COMMAND_RESPONSE_INVALID_COMMAND = 1
 uint8 GRIPPER_COMMAND_RESPONSE_ERROR = 2
 uint8 GRIPPER_COMMAND_RESPONSE_TIMEOUT = 3
+# OPEN refused by the charger/gripper node's safety gate: the board does not
+# report OPEN and PX4 does not report the aircraft armed and airborne with
+# upward thrust. message says which condition failed. CLOSE is never refused.
+uint8 GRIPPER_COMMAND_RESPONSE_REFUSED = 4
 
 uint8 gripper_command_response
+# Why the command was refused or failed; empty on success.
+string message

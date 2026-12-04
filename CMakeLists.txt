@@ -36,6 +36,7 @@ set(msgs
  msg/ChargerOperatingMode.msg
  msg/ChargerStatus.msg
  msg/GripperStatus.msg
+ msg/GripperCommandState.msg
  msg/TrajectoryMode.msg
  msg/State.msg
  msg/Reference.msg
@@ -81,6 +82,7 @@ set(srvs
   srv/PLMapperCommand.srv
   srv/SystemCommand.srv
   srv/GripperCommand.srv
+  srv/GripperBenchOpen.srv
   srv/InitiateCharging.srv
   srv/InterruptCharging.srv
   srv/ProlongCharging.srv
