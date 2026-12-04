@@ -36,6 +36,11 @@ The service layer includes:
 - mission/control services such as `ComputeReferenceTrajectory`, `GetReference`, `SetGeneralTargetYaw`, `SetTargetCableId`
 - supervision/system services such as `SystemCommand`, `GetManagedNodes`
 - payload/perception services such as `GripperCommand`, `PLMapperCommand`, `UpdatePowerlineOverview`
+- overview services (`UpdatePowerlineOverview`, `GetPowerlineOverview`,
+  `ClearPowerlineOverview`, `CaptureCurrentPylon`, `GetPylonOverview`,
+  `ClearPylonOverview`): overviews are stored in WGS84 and returned in the
+  current world frame together with its PX4 EKF origin (`LocalFrameOrigin`)
+  and their capture metadata (`OverviewCaptureMetadata`).
 
 ### Actions
 

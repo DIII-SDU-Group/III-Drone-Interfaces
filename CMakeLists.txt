@@ -26,6 +26,8 @@ set(msgs
  msg/CameraConductorVisibility.msg
  msg/CameraFrameGroundTruth.msg
  msg/ProjectionPlane.msg
+ msg/LocalFrameOrigin.msg
+ msg/OverviewCaptureMetadata.msg
   msg/Powerline.msg
   msg/PowerlineOverviewStatus.msg
  msg/Pylon.msg
@@ -117,6 +119,7 @@ set(srvs
   srv/GetManagedNodes.srv
   srv/UpdatePowerlineOverview.srv
   srv/GetPowerlineOverview.srv
+  srv/ClearPowerlineOverview.srv
   srv/StorePylonOverview.srv
   srv/GetPylonOverview.srv
   srv/ClearPylonOverview.srv

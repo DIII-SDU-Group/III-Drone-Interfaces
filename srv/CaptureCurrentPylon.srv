@@ -1,5 +1,6 @@
 int32 id
 bool replace_existing
+string flight_id    # recorded with the capture; empty when unknown
 ---
 bool success
 string message
@@ -8,4 +9,4 @@ iii_drone_interfaces/Pylon captured_pylon
 bool gnss_reference_valid
 string persistence_source
 iii_drone_interfaces/PylonOverview stored_pylon_overview
-
+iii_drone_interfaces/OverviewCaptureMetadata capture
