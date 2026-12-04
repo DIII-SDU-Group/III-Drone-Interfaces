@@ -26,6 +26,8 @@ set(msgs
  msg/CameraConductorVisibility.msg
  msg/CameraFrameGroundTruth.msg
  msg/ProjectionPlane.msg
+ msg/LocalFrameOrigin.msg
+ msg/OverviewCaptureMetadata.msg
   msg/Powerline.msg
   msg/PowerlineOverviewStatus.msg
  msg/Pylon.msg
@@ -36,6 +38,7 @@ set(msgs
  msg/ChargerOperatingMode.msg
  msg/ChargerStatus.msg
  msg/GripperStatus.msg
+ msg/GripperCommandState.msg
  msg/TrajectoryMode.msg
  msg/State.msg
  msg/Reference.msg
@@ -48,6 +51,7 @@ set(msgs
  msg/Maneuver.msg
  msg/ManeuverQueue.msg
  msg/StringStamped.msg
+ msg/ManeuverGoalRejection.msg
  msg/TrajectoryComputeTime.msg
  msg/SubsystemHealthStatus.msg
  msg/SystemHealthStatus.msg
@@ -80,6 +84,7 @@ set(srvs
   srv/PLMapperCommand.srv
   srv/SystemCommand.srv
   srv/GripperCommand.srv
+  srv/GripperBenchOpen.srv
   srv/InitiateCharging.srv
   srv/InterruptCharging.srv
   srv/ProlongCharging.srv
@@ -91,6 +96,10 @@ set(srvs
   srv/GetParameterFiles.srv
   srv/LoadParameters.srv
   srv/SetParameterFromGC.srv
+  srv/ApplyConfigurationTransaction.srv
+  srv/GetConfigurationSession.srv
+  srv/GetConfigurationJournal.srv
+  srv/GetParameterFile.srv
   srv/SetBootParameter.srv
   srv/GetPendingBootParameters.srv
   srv/ActivatePendingBootParameters.srv
@@ -103,22 +112,22 @@ set(srvs
   srv/PauseReferenceStream.srv
   srv/RebaseReferenceStream.srv
   srv/CommitReferenceStream.srv
+  srv/TerminalHoldTransfer.srv
   srv/ClearManeuverQueue.srv
+  srv/ReleaseConsumerControl.srv
   srv/RegisterOffboardMode.srv
   srv/GetManagedNodes.srv
   srv/UpdatePowerlineOverview.srv
   srv/GetPowerlineOverview.srv
+  srv/ClearPowerlineOverview.srv
   srv/StorePylonOverview.srv
   srv/GetPylonOverview.srv
   srv/ClearPylonOverview.srv
   srv/CaptureCurrentPylon.srv
-  srv/StartRosbagRecording.srv
-  srv/StopRosbagRecording.srv
-  srv/GetRosbagRecordingStatus.srv
   srv/StoreCurrentState.srv
   srv/LoadStoredState.srv
-  srv/WriteBehaviorTreeModelXML.srv
-  srv/OverrideMissionSpecification.srv
+  srv/GetMissionCatalog.srv
+  srv/SelectMissionCatalogEntry.srv
 )
 
 # find dependencies
