@@ -6,8 +6,6 @@ iii_drone_interfaces/Reference start_reference
 bool set_reference
 bool reset
 
-bool use_mpc
-
 iii_drone_interfaces/TrajectoryMode trajectory_mode
 
 ---
