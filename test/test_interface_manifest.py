@@ -224,6 +224,13 @@ def test_mission_exit_contract_is_explicit():
         "string exit_reason",
         "uint8 exit_px4_nav_state",
         "builtin_interfaces/Time exit_stamp",
+        # The persisted mission selection (drone state).
+        "string selection_source",
+        "string selection_note",
+        "bool selection_persisted",
+        "string selection_store",
+        "string last_selection_refusal",
+        "builtin_interfaces/Time last_selection_refusal_stamp",
     ]:
         assert fragment in status
 

@@ -21,6 +21,24 @@ string configuration_profile
 string classification
 string[] compatible_profiles
 bool temporary_override
+
+# The mission selection is drone state, persisted on the vehicle
+# (docs/mission-and-behavior-layer.md, "Mission selection"). The executor keeps
+# the selected entry (catalog ID and entry hash) in its state file and restores
+# it at every start while that entry is installed with the same entry hash.
+# selection_source:
+#   "default"  the profile default; no selection is stored
+#   "selected" an operator selected it since this executor started
+#   "restored" restored from the state file at start
+#   "fallback" the stored selection could not be restored: the profile
+#              default runs and selection_note says why
+string selection_source
+string selection_note             # why it fell back, or why a selection was not stored; empty otherwise
+bool selection_persisted          # the state file holds the active selection (true for the default when nothing is stored)
+string selection_store            # the state file (for operators and logs)
+# The last selection the executor refused, and why (empty: none since it started).
+string last_selection_refusal
+builtin_interfaces/Time last_selection_refusal_stamp
 bool experimental
 string experimental_warning
 bool catalog_ready
