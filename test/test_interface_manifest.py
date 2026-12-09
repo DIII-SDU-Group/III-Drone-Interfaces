@@ -226,3 +226,21 @@ def test_mission_exit_contract_is_explicit():
         "builtin_interfaces/Time exit_stamp",
     ]:
         assert fragment in status
+
+
+def test_arming_authority_contract():
+    """The arming authority's hold service and status (docs/runtime-launch-and-node-graph.md)."""
+    hold = (PACKAGE_ROOT / "srv" / "SetArmingHold.srv").read_text()
+    request, response = hold.split("---")
+    for field in ("uint8 OP_HOLD = 0", "uint8 OP_RELEASE = 1", "uint8 op", "string owner", "string reason",
+                  "float64 ttl_s"):
+        assert field in request
+    for field in ("bool accepted", "string message", "float64 ttl_s", "bool px4_registered"):
+        assert field in response
+    status = (PACKAGE_ROOT / "msg" / "ArmingAuthorityStatus.msg").read_text()
+    for field in ("bool px4_registered", "uint32 px4_requests", "bool arming_denied",
+                  "iii_drone_interfaces/ArmingHold[] holds"):
+        assert field in status
+    entry = (PACKAGE_ROOT / "msg" / "ArmingHold.msg").read_text()
+    for field in ("string owner", "string reason", "float64 expires_in_s", "bool reported_to_px4"):
+        assert field in entry

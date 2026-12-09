@@ -60,6 +60,8 @@ set(msgs
   msg/MissionIntentStatus.msg
  msg/InspectionStartEligibility.msg
  msg/CustomOperationModeStatus.msg
+ msg/ArmingHold.msg
+ msg/ArmingAuthorityStatus.msg
 )
 
 set(actions
@@ -128,6 +130,7 @@ set(srvs
   srv/LoadStoredState.srv
   srv/GetMissionCatalog.srv
   srv/SelectMissionCatalogEntry.srv
+  srv/SetArmingHold.srv
 )
 
 # find dependencies
