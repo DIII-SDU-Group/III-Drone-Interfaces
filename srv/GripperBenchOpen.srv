@@ -1,0 +1,23 @@
+# Bench override for the charger/gripper node's OPEN gate: open the gripper
+# while the aircraft is disarmed on the ground (a bench test with a test
+# conductor latched). Only the CLI's
+# `iii payload gripper open --bench` calls this, after an interactive
+# confirmation; the GUI, MCP and the Runtime API never do. Single use: one
+# call, one OPEN. The node refuses it while PX4 reports the aircraft armed or
+# not landed, Core reports it on the cable, or a cable mission mode is active.
+
+string CONFIRMATION="BENCH OPEN: the aircraft is disarmed on the ground"
+
+# Must equal CONFIRMATION.
+string confirmation
+# Who confirmed it (user@host), for the log.
+string requested_by
+
+---
+
+uint8 RESPONSE_SUCCESS = 0
+uint8 RESPONSE_ERROR = 2
+uint8 RESPONSE_REFUSED = 4
+
+uint8 response
+string message

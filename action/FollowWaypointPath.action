@@ -1,13 +1,19 @@
+string request_identity
 string frame_id
 iii_drone_interfaces/Waypoint[] waypoints
 
 bool repeat
 uint32 repeat_from_index
 
-# Values <= 0 select configured defaults.
-float32 nominal_speed_m_s
-float32 max_acceleration_m_s2
-float32 max_jerk_m_s3
+# A non-repeating path ends at final_yaw (frame_id) instead of the last
+# waypoint's yaw when use_final_yaw is set: the turn is flown along the last
+# segment instead of in a separate maneuver at the endpoint.
+bool use_final_yaw
+float32 final_yaw
+
+# The path always flies at the configured trajectory interpolation limits
+# (/control/trajectory_interpolator/interpolation_*); there is no per-goal
+# speed, acceleration or jerk override.
 ---
 bool success
 uint32 final_waypoint_index
