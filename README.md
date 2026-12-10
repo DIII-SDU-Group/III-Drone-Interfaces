@@ -7,7 +7,7 @@
 This package exists to centralize:
 
 - message schemas for state, targets, maneuvers, references, and perception products
-- service schemas for configuration, supervision, charging/gripper control, and mission support
+- service schemas for configuration, supervision, charging, and mission support
 - action schemas consumed by supervision and operator tooling
 
 Keeping the interfaces here prevents package-to-package schema drift and makes transport changes explicit.
@@ -23,7 +23,11 @@ The message set covers several areas:
   `Target`, `MissionModeStatus`, `MissionModeRegistryEntry`,
   `InspectionStartEligibility`, `StringStamped`
 - perception: `ProjectionPlane`, `SingleLine`, `Powerline`, `PLMapperCommand`
-- payload/charging: `GripperStatus`, `ChargerStatus`, `ChargerOperatingMode`
+- payload/charging: none here. The charger/gripper's messages and services
+  (`GripperStatus`, `ChargerStatus`, `ChargerOperatingMode`,
+  `GripperCommandState`, `GripperCommand`, `GripperBenchOpen`) are in
+  `magnetic_charger_gripper_interfaces`
+  (`src/magnetic-charger-gripper-ros2`, the public driver repository).
 
 ### Services
 
@@ -35,7 +39,7 @@ The service layer includes:
   transaction.
 - mission/control services such as `ComputeReferenceTrajectory`, `GetReference`, `SetGeneralTargetYaw`, `SetTargetCableId`
 - supervision/system services such as `SystemCommand`, `GetManagedNodes`
-- payload/perception services such as `GripperCommand`, `PLMapperCommand`, `UpdatePowerlineOverview`
+- perception services such as `PLMapperCommand`, `UpdatePowerlineOverview`
 - overview services (`UpdatePowerlineOverview`, `GetPowerlineOverview`,
   `ClearPowerlineOverview`, `CaptureCurrentPylon`, `GetPylonOverview`,
   `ClearPylonOverview`): overviews are stored in WGS84 and returned in the
