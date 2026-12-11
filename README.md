@@ -128,3 +128,7 @@ published during migration. Because ROS interface hashes change when fields are
 added, `iii_drone_interfaces`, mission, runtime, and all consumers must be
 rebuilt and deployed together even though the field is additive at the source
 level.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
