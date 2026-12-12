@@ -65,7 +65,8 @@ string capability_reason
 
 # Last Mission Exit: PX4 took command authority away from the mission
 # executor (operator mode change, stick override or failsafe). Empty when no
-# run of this mission process has exited that way.
+# run of this mission process has exited that way. exit_px4_nav_state is 255
+# when the executor had not seen PX4's navigation state yet.
 string exit_reason
 uint8 exit_px4_nav_state
 builtin_interfaces/Time exit_stamp

@@ -212,6 +212,14 @@ def test_mission_exit_contract_is_explicit():
         "uint64 last_request_counter",
         "uint8 reason",
         "uint8 px4_nav_state",
+        # Every release names its real cause and the real PX4 state (or says
+        # it is unknown): a Custom Operation deactivation or a Land handoff
+        # is not a Mission Exit, and nav_state 0 is Manual, not "unknown".
+        "uint8 REASON_FRESH_RUN=4",
+        "uint8 REASON_MODE_DEACTIVATED=5",
+        "uint8 REASON_PX4_HANDOFF=6",
+        "uint8 REASON_CABLE_LATCH_LOST=7",
+        "uint8 NAV_STATE_UNKNOWN=255",
         "bool accepted",
         "uint32 cleared_queued_count",
         "uint32 released_active_count",
