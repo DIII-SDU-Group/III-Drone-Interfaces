@@ -19,6 +19,9 @@ bool success
 uint32 final_waypoint_index
 string reason
 iii_drone_interfaces/Reference target_reference
+# Why the goal did not succeed: a stable code (ManeuverReasonCode; empty on
+# success). `reason` is the operator-readable message.
+string reason_code
 ---
 uint32 active_waypoint_index
 uint32 active_primitive_index

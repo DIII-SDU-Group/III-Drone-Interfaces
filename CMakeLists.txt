@@ -48,6 +48,7 @@ set(msgs
  msg/ManeuverQueue.msg
  msg/StringStamped.msg
  msg/ManeuverGoalRejection.msg
+ msg/ManeuverReasonCode.msg
  msg/TrajectoryComputeTime.msg
  msg/SubsystemHealthStatus.msg
  msg/SystemHealthStatus.msg

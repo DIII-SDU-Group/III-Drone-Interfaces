@@ -11,3 +11,7 @@ builtin_interfaces/Time applied_at
 iii_drone_interfaces/State vehicle_state
 uint8 consumer_status
 string detail
+# With STATUS_PAUSING / STATUS_ACTION_ABORT_READY: the stable code of the
+# consumer's fault (ManeuverReasonCode CONTINUITY_REJECT or REFERENCE_LOSS),
+# which Core gives the maneuver if it must abort it. Empty otherwise.
+string reason_code
