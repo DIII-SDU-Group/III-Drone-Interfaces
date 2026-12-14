@@ -71,6 +71,16 @@ string exit_reason
 uint8 exit_px4_nav_state
 builtin_interfaces/Time exit_stamp
 
+# Last cancelled mission start: PX4 left III Mission (the RC switch's Mission
+# position) during its 1 s hold, before the selected mission started (the
+# pilot flicked the switch back). Zero start_cancelled_stamp when none in this
+# mission process; start_cancelled_px4_nav_state is PX4's mode after it left
+# (255 when not known).
+string start_cancelled_mission_id
+float32 start_cancelled_elapsed_s
+uint8 start_cancelled_px4_nav_state
+builtin_interfaces/Time start_cancelled_stamp
+
 bool ready
 bool degraded
 string degraded_reason

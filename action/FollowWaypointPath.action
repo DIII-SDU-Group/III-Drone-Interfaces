@@ -11,6 +11,13 @@ uint32 repeat_from_index
 bool use_final_yaw
 float32 final_yaw
 
+# The mission's final maneuver (PX4 Hold takes over after it): a non-repeating
+# path completes once streamed to its end with the vehicle within
+# /control/maneuver_controller/mission_end_arrival_distance_m of the endpoint
+# and slower than mission_end_arrival_max_speed_m_s, instead of the precise
+# arrival and settle that stops near the conductor need.
+bool mission_end_arrival
+
 # The path always flies at the configured trajectory interpolation limits
 # (/control/trajectory_interpolator/interpolation_*); there is no per-goal
 # speed, acceleration or jerk override.
